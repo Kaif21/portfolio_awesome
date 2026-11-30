@@ -15,6 +15,7 @@
     href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Roboto:wght@400;500;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="css/tailwind.css" />
+  <link rel="stylesheet" href="css/selected-work.css" />
 </head>
 
 <body class="min-h-screen">
@@ -76,7 +77,7 @@
           </p>
           <div class="flex flex-wrap items-center gap-4 mt-10 reveal">
             <a href="#projects" class="btn btn-primary">See the work</a>
-            <a href="https://calendly.com/kaif21" target="_blank" rel="noopener noreferrer"
+            <a href="https://calendly.com/kaifhossain" target="_blank" rel="noopener noreferrer"
               class="btn btn-secondary">Book a call</a>
             <a href="assets/kaif-hossain-cv.pdf" download="Kaif-Hossain-CV.pdf" class="btn btn-secondary">Download
               CV</a>
@@ -281,146 +282,294 @@
         <div class="mb-10 reveal">
           <p class="kicker-strong mb-3">Selected work</p>
           <h2 class="font-display text-3xl md:text-5xl">Systems, and what they saved.</h2>
+          <p class="selected-work-intro text-sm text-ink-muted leading-relaxed">A closer look at the workflows I build
+            and the client delivery problems they solve.</p>
         </div>
 
         <div id="project-filters" class="flex flex-wrap gap-x-6 gap-y-2 mb-10 border-b border-hairline pb-4 reveal">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="workflow">Workflow Automation</button>
-          <button class="filter-btn" data-filter="erp">ERP / Odoo</button>
-          <button class="filter-btn" data-filter="web">Web Development</button>
-          <button class="filter-btn" data-filter="management">Management</button>
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true"
+            aria-controls="project-grid">All</button>
+          <button type="button" class="filter-btn" data-filter="workflow" aria-pressed="false"
+            aria-controls="project-grid">Workflow Automation</button>
+          <button type="button" class="filter-btn" data-filter="management" aria-pressed="false"
+            aria-controls="project-grid">Management</button>
         </div>
 
         <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 reveal-stagger">
 
-          <article class="project-card card card-hover p-7 flex flex-col reveal" data-category="workflow">
-            <div class="flex items-baseline justify-between gap-4 mb-4">
-              <span class="text-xs text-ink-faint uppercase tracking-widest">2024</span>
-              <span class="font-display text-3xl">85%</span>
+          <article id="ai-recruiting-assistant" class="project-card card p-7 portfolio-sample selected-work-feature"
+            data-category="workflow management" aria-labelledby="recruiting-title">
+            <div class="selected-work-feature__body">
+              <p class="kicker-strong selected-work-label">Featured case study · 37-second demo</p>
+              <header class="portfolio-sample__heading">
+                <img src="assets/selected-work-icons/resume.svg" width="84" height="84" alt="" loading="lazy">
+                <h3 id="recruiting-title" class="font-display text-3xl">AI Recruiting Assistant</h3>
+              </header>
+              <p class="text-sm text-ink-muted leading-relaxed mb-2"><strong
+                  class="font-medium text-ink">Problem:</strong> CVs and job specs were easy to receive, but hard to
+                find again across attachments and folders.</p>
+              <p class="text-sm text-ink-muted leading-relaxed mb-2"><strong class="font-medium text-ink">How it
+                  works:</strong> The workflow sorts incoming documents, sends unclear files to a person for review, and
+                makes the rest searchable from Slack.</p>
+              <p class="text-sm text-ink-muted leading-relaxed mb-5"><strong class="font-medium text-ink">What it
+                  changes:</strong> Recruiters can find a CV or job spec without digging through old messages.</p>
+              <ul class="portfolio-sample__tags">
+                <li class="tech-tag">n8n</li>
+                <li class="tech-tag">HubSpot</li>
+                <li class="tech-tag">Google Drive</li>
+                <li class="tech-tag">Supabase</li>
+                <li class="tech-tag">Slack</li>
+              </ul>
+              <a class="btn btn-secondary selected-work-contact" href="#contact">Contact me</a>
             </div>
-            <h3 class="font-display text-xl mb-1">International Sales Pipeline Automation</h3>
-            <p class="text-xs text-ink-faint uppercase tracking-wider mb-4">Overseas SaaS Agency</p>
-            <p class="text-sm text-ink-muted leading-relaxed mb-2"><span class="font-medium text-ink">Problem —
-              </span>Manual lead routing was losing 40% of qualified leads due to delayed response times and human error
-              in data entry.</p>
-            <p class="text-sm text-ink-muted leading-relaxed mb-5"><span class="font-medium text-ink">Solution —
-              </span>n8n webhook listener → Lead scoring algorithm → Odoo CRM auto-assignment → Slack notification to
-              sales team → Automated follow-up sequence via Make.com</p>
+            <figure class="selected-work-feature__media">
+              <video controls controlslist="nodownload" playsinline preload="none" width="900" height="900"
+                poster="assets/demos/recruiting-poster.webp"
+                aria-label="The Curious Case of the Buried CVs: AI recruiting workflow demo"
+                aria-describedby="recruiting-caption">
+                <source src="assets/demos/the-curious-case-of-the-buried-cvs-tight-cut.mp4" type="video/mp4">
+                Your browser cannot play this video.
+              </video>
+              <figcaption id="recruiting-caption" class="text-sm text-ink-muted">The Curious Case of the Buried CVs ·
+                English narration with on-screen captions</figcaption>
+              <details class="selected-work-details">
+                <summary>Read video transcript</summary>
+                <p class="text-sm text-ink-muted leading-relaxed">The CVs were all in the inbox. Easy to receive. A pain
+                  to find again.</p>
+                <p class="text-sm text-ink-muted leading-relaxed">So I built a workflow that starts the moment a file
+                  comes in. It sorts CVs and job specs into separate groups and makes both searchable. If a file doesn’t
+                  clearly fit either group, it goes to a person for review.</p>
+                <p class="text-sm text-ink-muted leading-relaxed">Now, when a recruiter needs a CV or a job spec, they
+                  can search for it right from Slack. No digging through old threads just to find an attachment.</p>
+                <p class="text-sm text-ink-muted leading-relaxed">If your team has a workflow that keeps sending people
+                  on a scavenger hunt, contact me. Tell me what they’re looking for and where they get stuck. We can
+                  start there.</p>
+              </details>
+            </figure>
+          </article>
+
+          <article id="meeting-to-action" class="project-card card card-hover p-7 flex flex-col portfolio-sample"
+            data-category="management">
+            <header class="portfolio-sample__heading">
+              <img src="assets/selected-work-icons/meeting.svg" width="84" height="84" alt="" loading="lazy">
+              <h3 class="font-display text-xl">Meeting-to-Action Automation</h3>
+            </header>
+            <p class="selected-work-label kicker">Client delivery</p>
+            <p class="text-sm text-ink-muted leading-relaxed mb-2"><strong
+                class="font-medium text-ink">Problem:</strong> After a client call, someone had to turn the transcript
+              into a list of tasks and deadlines.</p>
+            <p class="text-sm text-ink-muted leading-relaxed mb-2"><strong class="font-medium text-ink">How it
+                works:</strong> Fireflies.ai supplies the Zoom transcript. The workflow extracts action items, deadlines
+              mentioned on the call, and key discussion points, then sorts the tasks by priority. It sends the summary
+              to the representative in Slack and logs it in Google Sheets.</p>
+            <p class="text-sm text-ink-muted leading-relaxed mb-5"><strong class="font-medium text-ink">What it
+                changes:</strong> The representative gets a follow-up list, and the team has a record to refer back to.
+            </p>
             <div class="mt-auto">
-              <p class="text-sm text-ink mb-3">85% reduction in lead response time</p>
-              <div class="flex flex-wrap gap-2">
-                <span class="tech-tag">n8n</span><span class="tech-tag">Odoo</span><span
-                  class="tech-tag">Make.com</span><span class="tech-tag">Slack API</span>
-              </div>
+              <ul class="portfolio-sample__tags">
+                <li class="tech-tag">n8n</li>
+                <li class="tech-tag">Zoom</li>
+                <li class="tech-tag">Fireflies.ai</li>
+                <li class="tech-tag">Slack</li>
+                <li class="tech-tag">Google Sheets</li>
+              </ul>
+              <details class="selected-work-details">
+                <summary>From transcript to follow-up</summary>
+                <p class="text-sm text-ink-muted leading-relaxed">Demo input: “Send the revised scope by Thursday.” The
+                  item becomes a dated action in the prioritized Slack summary and is recorded in Google Sheets.</p>
+              </details>
             </div>
           </article>
 
-          <article class="project-card card card-hover p-7 flex flex-col reveal" data-category="management">
-            <div class="flex items-baseline justify-between gap-4 mb-4">
-              <span class="text-xs text-ink-faint uppercase tracking-widest">2024</span>
-              <span class="font-display text-3xl">95%</span>
-            </div>
-            <h3 class="font-display text-xl mb-1">Multi-Shift Team Coordination System</h3>
-            <p class="text-xs text-ink-faint uppercase tracking-wider mb-4">24/7 Operations Company</p>
-            <p class="text-sm text-ink-muted leading-relaxed mb-2"><span class="font-medium text-ink">Problem —
-              </span>Three shifts across different time zones had no unified system for handoffs, causing 30% task
-              duplication and missed deadlines.</p>
-            <p class="text-sm text-ink-muted leading-relaxed mb-5"><span class="font-medium text-ink">Solution —
-              </span>Custom PHP/Laravel dashboard → Real-time Trello sync → Automated shift handoff reports via n8n →
-              MySQL task tracking → Email/SMS escalation alerts</p>
+          <article id="leadership-reporting" class="project-card card card-hover p-7 flex flex-col portfolio-sample"
+            data-category="management">
+            <header class="portfolio-sample__heading">
+              <img src="assets/selected-work-icons/dashboard.svg" width="84" height="84" alt="" loading="lazy">
+              <h3 class="font-display text-xl">Project Updates &amp; Leadership Reporting</h3>
+            </header>
+            <p class="selected-work-label kicker">Client delivery</p>
+            <p class="text-sm text-ink-muted leading-relaxed mb-2"><strong
+                class="font-medium text-ink">Problem:</strong> Project updates, delegated tasks, and open questions
+              could end up in different places.</p>
+            <p class="text-sm text-ink-muted leading-relaxed mb-2"><strong class="font-medium text-ink">How it
+                works:</strong> Gemini produces a structured update that n8n validates before applying it to the
+              matching Notion project. Blank fields are skipped to avoid overwriting existing information. The workflow
+              syncs the project row in Google Sheets, emails assignees with relevant details, and flags open questions
+              to leadership.</p>
+            <p class="text-sm text-ink-muted leading-relaxed mb-5"><strong class="font-medium text-ink">What it
+                changes:</strong> One update can reach the project record, dashboard, and people who need to act on it.
+            </p>
             <div class="mt-auto">
-              <p class="text-sm text-ink mb-3">95% elimination of task duplication</p>
-              <div class="flex flex-wrap gap-2">
-                <span class="tech-tag">Laravel</span><span class="tech-tag">PHP</span><span
-                  class="tech-tag">MySQL</span><span class="tech-tag">n8n</span><span class="tech-tag">Trello</span>
-              </div>
+              <ul class="portfolio-sample__tags">
+                <li class="tech-tag">Gemini</li>
+                <li class="tech-tag">n8n</li>
+                <li class="tech-tag">Notion</li>
+                <li class="tech-tag">Google Sheets</li>
+                <li class="tech-tag">Gmail</li>
+              </ul>
+              <details class="selected-work-details">
+                <summary>From project update to decision</summary>
+                <p class="text-sm text-ink-muted leading-relaxed">Demo input: “Waiting for the client to confirm the
+                  rollout date.” The update goes on the matching Notion project and dashboard, and the open decision is
+                  flagged in the leadership email.</p>
+              </details>
             </div>
           </article>
 
-          <article class="project-card card card-hover p-7 flex flex-col reveal" data-category="workflow">
-            <div class="flex items-baseline justify-between gap-4 mb-4">
-              <span class="text-xs text-ink-faint uppercase tracking-widest">2024</span>
-              <span class="font-display text-3xl">80%</span>
-            </div>
-            <h3 class="font-display text-xl mb-1">Multi-Channel Lead Nurture Engine</h3>
-            <p class="text-xs text-ink-faint uppercase tracking-wider mb-4">Digital Marketing Agency</p>
-            <p class="text-sm text-ink-muted leading-relaxed mb-2"><span class="font-medium text-ink">Problem —
-              </span>Leads from Facebook Ads sat idle in spreadsheets — manual outreach meant 80% of working hours
-              burned on repetitive follow-ups.</p>
-            <p class="text-sm text-ink-muted leading-relaxed mb-5"><span class="font-medium text-ink">Solution —
-              </span>Facebook Lead Ads webhook → n8n enrichment (Clearbit-style scoring) → CRM record creation →
-              Personalized email sequence → Slack deal alerts</p>
+          <article id="ai-booking-and-social" class="project-card card card-hover p-7 flex flex-col portfolio-sample"
+            data-category="workflow">
+            <header class="portfolio-sample__heading">
+              <img src="assets/selected-work-icons/calendar.svg" width="84" height="84" alt="" loading="lazy">
+              <h3 class="font-display text-xl">AI Booking &amp; Social Media Automation</h3>
+            </header>
+            <p class="selected-work-label kicker">Client workflow</p>
+            <p class="text-sm text-ink-muted leading-relaxed mb-2"><strong
+                class="font-medium text-ink">Problem:</strong> Customer conversations, appointment follow-ups, and
+              social posting all took recurring manual attention.</p>
+            <p class="text-sm text-ink-muted leading-relaxed mb-2"><strong class="font-medium text-ink">How it
+                works:</strong> The assistant detects booking intent in WhatsApp, Instagram, or Messenger and shares a
+              Cal.com link. After booking, it sends a confirmation over email and WhatsApp. A separate content workflow
+              can turn articles, spreadsheet rows, or form submissions into media for social publishing, including
+              videos with multilingual voiceovers.</p>
+            <p class="text-sm text-ink-muted leading-relaxed mb-5"><strong class="font-medium text-ink">What it
+                changes:</strong> Customers get a direct path to schedule, while the team can run content publishing
+              independently of booking.</p>
             <div class="mt-auto">
-              <p class="text-sm text-ink mb-3">80% of manual workload eliminated</p>
-              <div class="flex flex-wrap gap-2">
-                <span class="tech-tag">n8n</span><span class="tech-tag">CRM</span><span class="tech-tag">Facebook
-                  API</span><span class="tech-tag">Email Automation</span>
-              </div>
+              <ul class="portfolio-sample__tags">
+                <li class="tech-tag">Cal.com</li>
+                <li class="tech-tag">WhatsApp</li>
+                <li class="tech-tag">Instagram</li>
+                <li class="tech-tag">Messenger</li>
+              </ul>
+              <details class="selected-work-details">
+                <summary>Two independent paths</summary>
+                <p class="text-sm text-ink-muted leading-relaxed">A booking inquiry gets a Cal.com link and a
+                  confirmation after booking. On the publishing side, a new form submission can start a separate content
+                  workflow.</p>
+              </details>
             </div>
           </article>
 
-          <article class="project-card card card-hover p-7 flex flex-col reveal" data-category="erp">
-            <div class="flex items-baseline justify-between gap-4 mb-4">
-              <span class="text-xs text-ink-faint uppercase tracking-widest">2024</span>
-              <span class="font-display text-3xl">92%</span>
-            </div>
-            <h3 class="font-display text-xl mb-1">E-Commerce Order Processing Pipeline</h3>
-            <p class="text-xs text-ink-faint uppercase tracking-wider mb-4">Mid-size E-commerce Business</p>
-            <p class="text-sm text-ink-muted leading-relaxed mb-2"><span class="font-medium text-ink">Problem —
-              </span>Order processing took 4–6 hours manually, with frequent inventory sync errors between Shopify and
-              the warehouse system.</p>
-            <p class="text-sm text-ink-muted leading-relaxed mb-5"><span class="font-medium text-ink">Solution —
-              </span>Shopify webhook → n8n orchestration → Odoo ERP inventory update → Automated invoice generation →
-              Shipping label creation → Customer notification</p>
+          <article id="shopify-chargebacks" class="project-card card card-hover p-7 flex flex-col portfolio-sample"
+            data-category="workflow">
+            <header class="portfolio-sample__heading">
+              <img src="assets/selected-work-icons/parcel.svg" width="84" height="84" alt="" loading="lazy">
+              <h3 class="font-display text-xl">Shopify Chargeback Tracking</h3>
+            </header>
+            <p class="selected-work-label kicker">Client workflow</p>
+            <p class="text-sm text-ink-muted leading-relaxed mb-2"><strong
+                class="font-medium text-ink">Problem:</strong> My e-commerce client needed one place to review Shopify
+              chargebacks without copying order details into ClickUp.</p>
+            <p class="text-sm text-ink-muted leading-relaxed mb-2"><strong class="font-medium text-ink">How it
+                works:</strong> I built a Make.com scenario that runs when Shopify reports a new dispute. It fetches the
+              order, checks ClickUp for a matching case, and updates that task or creates a new one.</p>
+            <p class="text-sm text-ink-muted leading-relaxed mb-5"><strong class="font-medium text-ink">What it
+                changes:</strong> The team can review each dispute with its order details in one task, without
+              re-entering the same information.</p>
             <div class="mt-auto">
-              <p class="text-sm text-ink mb-3">92% faster order fulfillment</p>
-              <div class="flex flex-wrap gap-2">
-                <span class="tech-tag">n8n</span><span class="tech-tag">Odoo</span><span class="tech-tag">Shopify
-                  API</span><span class="tech-tag">Zapier</span>
-              </div>
+              <ul class="portfolio-sample__tags">
+                <li class="tech-tag">Make.com</li>
+                <li class="tech-tag">Shopify</li>
+                <li class="tech-tag">ClickUp</li>
+              </ul>
+              <details class="selected-work-details">
+                <summary>What happens when an order is disputed</summary>
+                <p class="text-sm text-ink-muted leading-relaxed">A new dispute arrives from Shopify. The workflow adds
+                  the order context to a new ClickUp case, or updates the existing case if it finds a match.</p>
+              </details>
             </div>
           </article>
 
-          <article class="project-card card card-hover p-7 flex flex-col reveal" data-category="management">
-            <div class="flex items-baseline justify-between gap-4 mb-4">
-              <span class="text-xs text-ink-faint uppercase tracking-widest">2023</span>
-              <span class="font-display text-3xl">10+</span>
-            </div>
-            <h3 class="font-display text-xl mb-1">International Client Reporting Dashboard</h3>
-            <p class="text-xs text-ink-faint uppercase tracking-wider mb-4">Agency Serving 10+ Overseas Clients</p>
-            <p class="text-sm text-ink-muted leading-relaxed mb-2"><span class="font-medium text-ink">Problem —
-              </span>Weekly reports were assembled by hand every Monday — hours of copy-paste across Airtable, Sheets,
-              and email, with inconsistent formatting.</p>
-            <p class="text-sm text-ink-muted leading-relaxed mb-5"><span class="font-medium text-ink">Solution —
-              </span>Make.com scheduled scenario → Airtable data pull → Google Sheets formatting → PDF snapshot → Timed
-              email delivery with Slack digest</p>
+          <article id="creative-archive" class="project-card card card-hover p-7 flex flex-col portfolio-sample"
+            data-category="workflow">
+            <header class="portfolio-sample__heading">
+              <img src="assets/selected-work-icons/archive.svg" width="84" height="84" alt="" loading="lazy">
+              <h3 class="font-display text-xl">Dropbox-to-Notion Creative Archive</h3>
+            </header>
+            <p class="selected-work-label kicker">Document processing</p>
+            <p class="text-sm text-ink-muted leading-relaxed mb-2"><strong
+                class="font-medium text-ink">Problem:</strong> A creative archive needed to make journal entries, PDFs,
+              and handwritten images easier to find without losing their source context.</p>
+            <p class="text-sm text-ink-muted leading-relaxed mb-2"><strong class="font-medium text-ink">How it
+                works:</strong> The workflow processes Dropbox files in batches, splits multi-entry documents, and uses
+              Claude to extract text or handwriting and add titles, themes, and editorial notes. It checks source file
+              IDs before creating Notion records to avoid duplicates.</p>
+            <p class="text-sm text-ink-muted leading-relaxed mb-5"><strong class="font-medium text-ink">What it
+                changes:</strong> The archive is searchable by more than filename, and entries still point back to their
+              source material.</p>
             <div class="mt-auto">
-              <p class="text-sm text-ink mb-3">10+ client reports fully automated weekly</p>
-              <div class="flex flex-wrap gap-2">
-                <span class="tech-tag">Make.com</span><span class="tech-tag">Airtable</span><span
-                  class="tech-tag">Google Sheets</span><span class="tech-tag">Scheduling</span>
-              </div>
+              <ul class="portfolio-sample__tags">
+                <li class="tech-tag">n8n</li>
+                <li class="tech-tag">Dropbox</li>
+                <li class="tech-tag">Claude</li>
+                <li class="tech-tag">Notion</li>
+              </ul>
+              <details class="selected-work-details">
+                <summary>How the archive avoids duplicates</summary>
+                <p class="text-sm text-ink-muted leading-relaxed">The workflow checks the source file ID before creating
+                  a matching Notion record. That record keeps a reference to the original Dropbox file.</p>
+              </details>
             </div>
           </article>
 
-          <article class="project-card card card-hover p-7 flex flex-col reveal" data-category="web">
-            <div class="flex items-baseline justify-between gap-4 mb-4">
-              <span class="text-xs text-ink-faint uppercase tracking-widest">2023</span>
-              <span class="font-display text-3xl">1.2s</span>
-            </div>
-            <h3 class="font-display text-xl mb-1">High-Performance Landing Page System</h3>
-            <p class="text-xs text-ink-faint uppercase tracking-wider mb-4">EdTech Startup</p>
-            <p class="text-sm text-ink-muted leading-relaxed mb-2"><span class="font-medium text-ink">Problem —
-              </span>Legacy landing pages had 8+ second load times, causing a 60% bounce rate on mobile devices.</p>
-            <p class="text-sm text-ink-muted leading-relaxed mb-5"><span class="font-medium text-ink">Solution —
-              </span>Tailwind CSS design system → Vue.js component library → Laravel backend API → Image optimization
-              pipeline → CDN deployment → Performance monitoring</p>
+          <article id="recharge-deposit-verification"
+            class="project-card card card-hover p-7 flex flex-col portfolio-sample" data-category="workflow">
+            <header class="portfolio-sample__heading">
+              <img src="assets/selected-work-icons/card.svg" width="84" height="84" alt="" loading="lazy">
+              <h3 class="font-display text-xl">Recharge Card Deposits &amp; Verification</h3>
+            </header>
+            <p class="selected-work-label kicker">Review workflow</p>
+            <p class="text-sm text-ink-muted leading-relaxed mb-2"><strong
+                class="font-medium text-ink">Problem:</strong> Deposit requests needed consistent information, and
+              reviewers needed a way to catch incomplete or duplicate submissions.</p>
+            <p class="text-sm text-ink-muted leading-relaxed mb-2"><strong class="font-medium text-ink">How it
+                works:</strong> The customer flow collects the account, carrier, amount, recharge card code, and photo
+              step by step. A separate Telegram workflow checks the submission format and duplicates, then routes the
+              request to reviewers with Accept, Reject, and Edit options.</p>
+            <p class="text-sm text-ink-muted leading-relaxed mb-5"><strong class="font-medium text-ink">What it
+                changes:</strong> Reviewers get standardized submissions and keep control of the final decision.</p>
             <div class="mt-auto">
-              <p class="text-sm text-ink mb-3">1.2s average load time achieved</p>
-              <div class="flex flex-wrap gap-2">
-                <span class="tech-tag">Tailwind CSS</span><span class="tech-tag">Vue.js</span><span
-                  class="tech-tag">Laravel</span><span class="tech-tag">Vite</span>
-              </div>
+              <ul class="portfolio-sample__tags">
+                <li class="tech-tag">Telegram</li>
+                <li class="tech-tag">Recharge card workflows</li>
+              </ul>
+              <details class="selected-work-details">
+                <summary>Where a person makes the decision</summary>
+                <p class="text-sm text-ink-muted leading-relaxed">After format and duplicate checks, the request goes to
+                  a Telegram reviewer who can accept it, reject it, or correct the submission.</p>
+              </details>
+            </div>
+          </article>
+
+          <article id="whatsapp-support-demo" class="project-card card card-hover p-7 flex flex-col portfolio-sample"
+            data-category="workflow">
+            <header class="portfolio-sample__heading">
+              <img src="assets/selected-work-icons/chat.svg" width="84" height="84" alt="" loading="lazy">
+              <h3 class="font-display text-xl">WhatsApp Booking &amp; Support Demo</h3>
+            </header>
+            <p class="selected-work-label kicker">Workflow demo</p>
+            <p class="text-sm text-ink-muted leading-relaxed mb-2"><strong
+                class="font-medium text-ink">Problem:</strong> Routine messages, booking requests, and questions that
+              need a person can all land in the same WhatsApp thread.</p>
+            <p class="text-sm text-ink-muted leading-relaxed mb-2"><strong class="font-medium text-ink">How it
+                works:</strong> The prototype classifies incoming messages and drafts a reply. Booking requests take a
+              separate path that creates a demo calendar event, while cases needing a human trigger an email
+              notification to staff.</p>
+            <p class="text-sm text-ink-muted leading-relaxed mb-5"><strong class="font-medium text-ink">What it
+                changes:</strong> The demo shows how routine messages and staff escalations can share one conversation
+              flow.</p>
+            <div class="mt-auto">
+              <ul class="portfolio-sample__tags">
+                <li class="tech-tag">n8n</li>
+                <li class="tech-tag">WhatsApp</li>
+                <li class="tech-tag">Calendar</li>
+                <li class="tech-tag">Email</li>
+              </ul>
+              <details class="selected-work-details">
+                <summary>How the handoff works</summary>
+                <p class="text-sm text-ink-muted leading-relaxed">A booking message follows the calendar path. A
+                  question that needs a person instead sends a notification to staff.</p>
+              </details>
             </div>
           </article>
 
@@ -593,7 +742,12 @@
             </div>
           </div>
 
-          <form id="contact-form" class="md:col-span-7 space-y-5 reveal">
+          <form id="contact-form" name="contact" method="POST" action="/" data-netlify="true"
+            netlify-honeypot="bot-field" class="md:col-span-7 space-y-5 reveal" netlify>
+            <input type="hidden" name="form-name" value="contact" />
+            <p class="hidden" aria-hidden="true">
+              <label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+            </p>
             <div class="grid sm:grid-cols-2 gap-5">
               <div>
                 <label for="cf-name" class="kicker block mb-2">Name</label>
@@ -654,7 +808,8 @@
         </p>
         <div class="flex flex-wrap gap-3 mt-6">
           <a href="mailto:kaif.bd21@gmail.com" class="btn btn-accent">Write to me</a>
-          <a href="https://calendly.com/kaif21" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Book
+          <a href="https://calendly.com/kaifhossain/30min" target="_blank" rel="noopener noreferrer"
+            class="btn btn-secondary">Book
             a call</a>
         </div>
       </div>

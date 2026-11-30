@@ -1,0 +1,190 @@
+/* Selected Work additions only. The portfolio's original Tailwind bundle is unchanged. */
+#projects .selected-work-intro {
+  margin-top: .75rem;
+  max-width: 38rem;
+}
+#projects .portfolio-sample { min-width: 0; }
+#projects .portfolio-sample__heading {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: center;
+  gap: .75rem;
+  min-height: 76px;
+  margin: 0 0 .85rem;
+}
+#projects .portfolio-sample__heading img {
+  display: block;
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+}
+#projects .portfolio-sample__heading h3 { overflow-wrap: anywhere; line-height: 1.25; }
+#projects .selected-work-label { margin-bottom: .6rem; }
+#projects .portfolio-sample__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+#projects .selected-work-feature {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+}
+#projects .selected-work-feature__body,
+#projects .selected-work-feature__media { min-width: 0; }
+#projects .selected-work-feature__media {
+  width: 100%;
+  max-width: 27rem;
+  margin: 0 auto;
+}
+#projects .selected-work-feature video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: .875rem;
+  border: 1px solid #e3e5de;
+  background: #f2f3ef;
+}
+#projects .selected-work-feature figcaption { margin-top: .6rem; }
+#projects .selected-work-contact { margin-top: 1.1rem; }
+#projects .selected-work-details {
+  padding-top: .7rem;
+  margin-top: .9rem;
+  border-top: 1px solid #e3e5de;
+}
+#projects .selected-work-details summary {
+  font-size: .875rem;
+  font-weight: 500;
+  color: #3d5137;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+#projects .selected-work-details summary { cursor: pointer; }
+#projects .selected-work-details p { margin-top: .55rem; }
+#projects .project-flow-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  margin-top: 1.15rem;
+  padding: .65rem 1rem;
+  border: 1px solid #c8f14d;
+  border-radius: 999px;
+  background: #eff9d5;
+  color: #243522;
+  font-size: .875rem;
+  font-weight: 500;
+}
+#projects .project-flow-btn:hover { background: #c8f14d; }
+.flow-dialog {
+  width: min(96vw, 1120px);
+  max-width: none;
+  max-height: 94vh;
+  padding: clamp(1rem, 2.5vw, 2rem);
+  border: 1px solid #e3e5de;
+  border-radius: 1.25rem;
+  background: #f2f3ef;
+  color: #101110;
+  box-shadow: 0 24px 80px #10111033;
+}
+.flow-dialog::backdrop { background: #101110b8; }
+.flow-dialog__top { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+.flow-dialog__close { flex: none; width: 2.75rem; height: 2.75rem; border: 1px solid #cbd0c0; border-radius: 50%; font-size: 1.4rem; }
+.flow-dialog__close:hover { background: #e3e5de; }
+.flow-dialog__eyebrow { color: #53654e; font-size: .75rem; text-transform: uppercase; letter-spacing: .16em; }
+.flow-dialog h2 { margin-top: .5rem; font-family: "Libre Baskerville", Georgia, serif; font-size: clamp(1.4rem, 3vw, 2rem); }
+.flow-dialog__intro { margin-top: .75rem; color: #3f443e; font-size: .875rem; }
+.flow-legend { display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; margin: 1rem 0; color: #53614b; font-size: .75rem; }
+.flow-viewport {
+  width: 100%;
+  overflow: auto;
+  border: 1px solid #d6dacb;
+  border-radius: .9rem;
+  background: #f7f8f4;
+  overscroll-behavior-x: contain;
+}
+.flow-canvas {
+  position: relative;
+  width: 1150px;
+  height: 530px;
+  background-image: radial-gradient(#c5cdbd 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.flow-wires, .flow-nodes { position: absolute; inset: 0; width: 100%; height: 100%; }
+.flow-wire { fill: none; stroke: #758b61; stroke-width: 2.2; }
+.flow-edge-label {
+  fill: #3d5137;
+  font: 600 12px Roboto, system-ui, sans-serif;
+  paint-order: stroke;
+  stroke: #f7f8f4;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.flow-node {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  width: 182px;
+  height: 106px;
+  padding: .7rem .85rem;
+  border: 1px solid #c9d0c1;
+  border-left: 5px solid #748e54;
+  border-radius: .75rem;
+  background: #fff;
+  box-shadow: 0 4px 12px #10111013;
+  text-align: left;
+}
+.flow-node::before, .flow-node::after {
+  position: absolute;
+  top: 47px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid #8aa178;
+  border-radius: 50%;
+  background: #fff;
+  content: "";
+}
+.flow-node::before { left: -10px; }
+.flow-node::after { right: -8px; }
+.flow-node--trigger { border-left-color: #6e87b6; }
+.flow-node--decision { border-left-color: #c59045; }
+.flow-node--human { border-left-color: #bd7192; }
+.flow-node--output { border-left-color: #6f9a79; }
+.flow-node:hover, .flow-node.is-selected { border-color: #526c1e; box-shadow: 0 6px 20px #526c1e30; }
+.flow-node__kind { color: #526c1e; font-size: .62rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; }
+.flow-node strong { margin-top: .28rem; font-size: .85rem; line-height: 1.2; }
+.flow-node small {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: .25rem;
+  color: #5d645a;
+  font-size: .68rem;
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.flow-inspector {
+  min-height: 104px;
+  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #d6dacb;
+  border-radius: .75rem;
+  background: #fff;
+}
+.flow-inspector__type { display: block; color: #526c1e; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .15em; }
+.flow-inspector strong { display: block; margin-top: .35rem; }
+.flow-inspector p { margin-top: .25rem; color: #535950; font-size: .875rem; }
+@media (max-width: 600px) {
+  .flow-dialog { width: 100vw; max-height: 100vh; border-radius: 0; }
+  .flow-viewport { max-height: 42vh; }
+  .flow-dialog__intro::after { content: " Swipe the map to explore."; font-weight: 600; }
+}
+@media (min-width: 768px) {
+  #projects .selected-work-feature { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+}
+@media (max-width: 400px) {
+  #projects .portfolio-sample { padding: 1.125rem; }
+  #projects .portfolio-sample__heading { grid-template-columns: 58px minmax(0, 1fr); min-height: 58px; }
+  #projects .portfolio-sample__heading img { width: 58px; height: 58px; }
+}
