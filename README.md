@@ -42,7 +42,7 @@ Netlify URL after uploading this version.
 1. In the Netlify site dashboard, open **Forms** and enable **Form detection**.
 2. Deploy the updated `index.html` so Netlify detects the `contact` form.
 3. Under **Forms → Submission notifications**, add an **Email notification**
-   for `contact` to `kaif.bd21@gmail.com` (or the inbox you prefer).
+   for `contact` to `hi@kaif21.xyz` (or the inbox you prefer).
 4. Send one test brief on the live site. Confirm it appears under **Forms →
    Submissions** and that the email notification reaches your inbox.
 
